@@ -1,0 +1,104 @@
+/* The call, in the GRACE viewer's look: its colour tokens and fonts
+   (grace-hai's page CSS), so the panel reads as part of that page when it is
+   embedded there. Follows the OS light/dark preference like the viewer does;
+   ?theme=light|dark pins one. */
+:root { --ground: #EEF1F4; --chrome: #FFFFFF; --chrome-2: #F5F7F9; --ink: #1D242D; --ink-soft: #5A6673;
+  --line: #D8DEE4; --accent: #2A7F84; --run: #2E7D4F; --inactive-ink: #97A1AF; --danger: #C43E3E; }
+@media (prefers-color-scheme: dark) { :root { --ground: #12161B; --chrome: #1C2128; --chrome-2: #232A32;
+  --ink: #E3E8EE; --ink-soft: #9AA7B4; --line: #353E48; --accent: #5FB3B8; --run: #58A87C;
+  --inactive-ink: #8B98A5; --danger: #E0605A; } }
+:root[data-theme="light"] { --ground: #EEF1F4; --chrome: #FFFFFF; --chrome-2: #F5F7F9; --ink: #1D242D;
+  --ink-soft: #5A6673; --line: #D8DEE4; --accent: #2A7F84; --run: #2E7D4F; --inactive-ink: #97A1AF;
+  --danger: #C43E3E; }
+:root[data-theme="dark"] { --ground: #12161B; --chrome: #1C2128; --chrome-2: #232A32; --ink: #E3E8EE;
+  --ink-soft: #9AA7B4; --line: #353E48; --accent: #5FB3B8; --run: #58A87C; --inactive-ink: #8B98A5;
+  --danger: #E0605A; }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--chrome); color: var(--ink);
+  font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; font-size: 13px; line-height: 1.45; }
+.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+.voice { height: 100%; min-height: 260px; padding: 1px; display: grid; gap: 10px;
+  grid-template-columns: 200px minmax(0, 1fr) 260px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: var(--chrome);
+  padding: 9px 12px; display: flex; flex-direction: column; min-height: 0; }
+.cardhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.paneltitle { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+.empty { color: var(--inactive-ink); font-size: 12.5px; }
+
+/* bot audio + bot video */
+.media { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; min-height: 0; }
+.bars { flex: 1; min-height: 34px; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.bars span { width: 8px; height: 8px; border-radius: 4px; background: var(--inactive-ink); }
+.bars.live span { background: var(--accent); }
+.videobox { flex: 1; min-height: 34px; display: flex; align-items: center; justify-content: center;
+  background: var(--chrome-2); border-radius: 6px; overflow: hidden; }
+.videobox video { width: 100%; height: 100%; object-fit: contain; }
+
+/* conversation */
+.conversation { min-width: 0; }
+.log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.turn .who { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; color: var(--accent);
+  display: flex; align-items: baseline; gap: 8px; }
+.turn.candidate .who { color: var(--ink-soft); }
+.turn .who time { font-weight: 400; color: var(--inactive-ink); }
+.turn .who .tag { font-weight: 400; color: var(--danger); }
+.turn .text { margin: 1px 0 0; overflow-wrap: anywhere; }
+.turn .text .unspoken { color: var(--inactive-ink); }
+/* render modes, as in Pipecat's playground: karaoke dims what is not spoken
+   (yet), captions shows only what was spoken, instant shows all of it */
+.log.captions .turn .text .unspoken { display: none; }
+.log.instant .turn .text .unspoken { color: inherit; }
+select.modeselect { flex: none; width: auto; font-size: 12px; padding: 2px 6px; }
+.turn.interim .text { color: var(--ink-soft); font-style: italic; }
+
+/* the typed answer (?input=text): under the log, which scrolls above it */
+.composer { display: flex; gap: 6px; align-items: flex-end; margin-top: 8px; padding-top: 8px;
+  border-top: 1px solid var(--line); }
+.composer textarea { flex: 1; min-width: 0; resize: none; font: inherit; font-size: 13px; line-height: 1.4;
+  padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--chrome); color: var(--ink); }
+.composer textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.composer textarea:disabled { opacity: 0.55; }
+/* voice or text: the page's data-input (panel.js, from ?input=) picks the controls */
+:root[data-input="text"] .voice-only { display: none; }
+:root:not([data-input="text"]) .text-only { display: none; }
+
+/* status, devices, session */
+.info { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow-y: auto; padding-right: 2px; }
+.info .paneltitle { margin-top: 6px; }
+.rows { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; font-size: 12.5px; }
+.rows dt { color: var(--ink-soft); }
+.rows dd { margin: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.state { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink-soft); }
+.state.live { color: var(--run); font-weight: 600; }
+.state.failed { color: var(--danger); font-weight: 600; }
+.device { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+.device label { color: var(--ink-soft); }
+.devicerow { display: flex; gap: 6px; }
+select { flex: 1; min-width: 0; width: 100%; font: inherit; font-size: 12.5px; padding: 4px 6px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--chrome); color: var(--ink); }
+.meter { height: 4px; border-radius: 2px; background: var(--chrome-2); overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; background: var(--accent); }
+
+.btn { border: 1px solid var(--line); border-radius: 7px; background: var(--chrome); padding: 7px 16px;
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; flex: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.connected { background: var(--chrome); border-color: var(--line); color: var(--ink); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.iconbtn { border: 1px solid var(--line); border-radius: 6px; background: var(--chrome); color: var(--ink-soft);
+  font: inherit; font-size: 11.5px; padding: 2px 8px; cursor: pointer; flex: none; }
+.iconbtn:hover { border-color: var(--ink-soft); }
+.iconbtn[aria-pressed="true"] { color: var(--danger); border-color: var(--danger); }
+.btn:focus-visible, .iconbtn:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.error { margin: 0; font-size: 12px; color: var(--danger); overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+
+@media (max-width: 760px) {
+  .voice { height: auto; grid-template-columns: 1fr; }
+  .media { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .log { max-height: 320px; }
+}

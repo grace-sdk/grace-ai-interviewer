@@ -1,0 +1,57 @@
+Third-party notices for pipecat-client.js
+
+pipecat-client.js is one bundle of the following packages. The notices below
+reproduce their licences; the bundler also keeps the licence comments of the
+bundled sources at the end of the file.
+
+--------------------------------------------------------------------------------
+@pipecat-ai/client-js 1.16.0 and @pipecat-ai/small-webrtc-transport 1.11.2
+BSD-2-Clause — Copyright (c) 2024, Daily. See LICENSE in this folder.
+
+--------------------------------------------------------------------------------
+@daily-co/daily-js 0.94.0
+BSD-2-Clause — Copyright (c) 2024, Daily. See LICENSE in this folder.
+
+--------------------------------------------------------------------------------
+wavtools (inside @pipecat-ai/small-webrtc-transport), adapted from
+openai-realtime-console and modified by Daily
+MIT License — Copyright (c) 2024 OpenAI
+
+--------------------------------------------------------------------------------
+bowser
+MIT License — (c) Dustin Diaz 2012-2015, (c) Denis Demchenko 2015-2026
+
+--------------------------------------------------------------------------------
+events
+MIT License — Copyright Joyent, Inc. and other Node contributors.
+
+--------------------------------------------------------------------------------
+lodash
+MIT License — Copyright OpenJS Foundation and other contributors
+<https://openjsf.org/>. Based on Underscore.js, copyright Jeremy Ashkenas,
+DocumentCloud and Investigative Reporters & Editors <http://underscorejs.org/>.
+
+--------------------------------------------------------------------------------
+uuid
+MIT License — Copyright (c) 2010-2020 Robert Kieffer and other contributors
+
+--------------------------------------------------------------------------------
+The MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

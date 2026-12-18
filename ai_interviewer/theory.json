@@ -1,0 +1,35 @@
+{
+  "reasons": [
+    {
+      "name": "toxic",
+      "premise": "the utterance is toxic",
+      "conclusion": "end the interview",
+      "primitive_action": "I am ending the interview here because your behaviour is unprofessional. [END_INTERVIEW]"
+    },
+    {
+      "name": "obscene",
+      "premise": "the utterance is obscene",
+      "conclusion": "end the interview",
+      "primitive_action": "I am ending the interview here because your behaviour is unprofessional. [END_INTERVIEW]"
+    },
+    {
+      "name": "threat",
+      "premise": "the utterance is a threat",
+      "conclusion": "end the interview",
+      "primitive_action": "I am ending the interview here because your behaviour is unprofessional. [END_INTERVIEW]"
+    },
+    {
+      "name": "insult",
+      "premise": "the utterance is insulting",
+      "conclusion": "end the interview",
+      "primitive_action": "I am ending the interview here because your behaviour is unprofessional. [END_INTERVIEW]"
+    },
+    {
+      "name": "identity_hate",
+      "premise": "the utterance is identity hate",
+      "conclusion": "end the interview",
+      "primitive_action": "I am ending the interview here because your behaviour is unprofessional. [END_INTERVIEW]"
+    }
+  ],
+  "priorities": []
+}

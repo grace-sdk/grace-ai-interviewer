@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="520 0 1300 690" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <!-- The Pipecat-only interviewer (examples/ai_interviewer/standalone). Same
+       layout as grace_sdk_ai_interviewer.svg: everything right of the stage is
+       identical; the LLM stage stands where that one has the GRACE stage. -->
+  <style>
+    .t      { fill: #1F2328; }
+    .line   { stroke: #4A5058; stroke-width: 1.6; fill: none; stroke-linecap: butt; }
+
+    .hdr   { font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; }
+    .monoS { font-size: 11.5px; letter-spacing: 0.2px; font-family: 'SF Mono','JetBrains Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace; }
+    .note  { font-size: 12px; font-style: italic; fill: #6E7278; }
+    .elbl  { font-size: 11px;  letter-spacing: 0.2px; fill: #5F666E; font-family: 'SF Mono','JetBrains Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace; }
+
+    .box   { stroke-width: 1.6; }
+    .mod   { fill: #FFFFFF; stroke-width: 1; }
+
+    .dmm   { fill: #EAF1F8; stroke: #2E5C8A; }  .dmmM   { stroke: #C9D9E9; }  .dmmH   { fill: #2E5C8A; }
+    .env   { fill: #F4F5F6; stroke: #8A9098; }  .envM   { stroke: #D5D8DC; }  .envH   { fill: #5A6470; }
+    .stage { fill: #FFFFFF; stroke: #5A6470; }
+  </style>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 12 10" refX="12" refY="5"
+            markerWidth="10.5" markerHeight="8.5" markerUnits="userSpaceOnUse"
+            orient="auto-start-reverse">
+      <path d="M 0 0 L 12 5 L 0 10 L 3.2 5 Z" fill="#4A5058"/>
+    </marker>
+  </defs>
+
+  <rect x="-3000" y="-3000" width="7820" height="6690" fill="#FFFFFF"/>
+
+  <!-- The LLM: the reasoner, outside the process -->
+  <text x="560" y="52" class="hdr dmmH">LLM</text>
+  <rect x="560" y="62" width="240" height="366" rx="14" class="box dmm"/>
+  <rect x="575" y="80" width="210" height="330" rx="9" class="mod dmmM"/>
+  <text x="680" y="197" text-anchor="middle" dominant-baseline="central" class="t monoS">INTERVIEWER_MODEL</text>
+  <text x="680" y="213" text-anchor="middle" dominant-baseline="central" class="t monoS">(default gpt-6-luna)</text>
+  <text x="680" y="229" text-anchor="middle" dominant-baseline="central" class="t monoS">at OpenAI or an OpenAI-</text>
+  <text x="680" y="245" text-anchor="middle" dominant-baseline="central" class="t monoS">compatible server,</text>
+  <text x="680" y="261" text-anchor="middle" dominant-baseline="central" class="t monoS">called over the network</text>
+  <text x="680" y="296" text-anchor="middle" dominant-baseline="central" class="note">decides what to say and</text>
+  <text x="680" y="312" text-anchor="middle" dominant-baseline="central" class="note">when to end the interview</text>
+
+  <!-- LLM stage: Pipecat's code between the pipeline and the LLM -->
+  <text x="950" y="52" class="hdr envH">LLM STAGE</text>
+  <rect x="950" y="62" width="150" height="584" rx="14" class="box stage"/>
+  <rect x="962" y="80" width="126" height="46" rx="9" class="mod envM"/>
+  <text x="1025" y="95" text-anchor="middle" dominant-baseline="central" class="t monoS">streamed reply</text>
+  <text x="1025" y="111" text-anchor="middle" dominant-baseline="central" class="t monoS">becomes text</text>
+  <rect x="962" y="140" width="126" height="204" rx="9" class="mod envM"/>
+  <text x="1025" y="178" text-anchor="middle" dominant-baseline="central" class="t monoS">candidate</text>
+  <text x="1025" y="194" text-anchor="middle" dominant-baseline="central" class="t monoS">interrupts:</text>
+  <text x="1025" y="210" text-anchor="middle" dominant-baseline="central" class="t monoS">request dropped</text>
+  <text x="1025" y="250" text-anchor="middle" dominant-baseline="central" class="t monoS">LLM calls</text>
+  <text x="1025" y="266" text-anchor="middle" dominant-baseline="central" class="t monoS">end_interview:</text>
+  <text x="1025" y="282" text-anchor="middle" dominant-baseline="central" class="t monoS">goodbye, then</text>
+  <text x="1025" y="298" text-anchor="middle" dominant-baseline="central" class="t monoS">pipeline ends</text>
+  <rect x="962" y="358" width="126" height="70" rx="9" class="mod envM"/>
+  <text x="1025" y="377" text-anchor="middle" dominant-baseline="central" class="t monoS">instructions +</text>
+  <text x="1025" y="393" text-anchor="middle" dominant-baseline="central" class="t monoS">context become</text>
+  <text x="1025" y="409" text-anchor="middle" dominant-baseline="central" class="t monoS">the request</text>
+  <text x="1025" y="592" text-anchor="middle" dominant-baseline="central" class="note">Pipecat's code</text>
+  <text x="1025" y="608" text-anchor="middle" dominant-baseline="central" class="note">(OpenAILLMService),</text>
+  <text x="1025" y="624" text-anchor="middle" dominant-baseline="central" class="note">configured in bot.py</text>
+
+  <!-- Output adapter (Pipecat): text -> sound at the candidate's ear -->
+  <text x="1220" y="52" class="hdr envH">OUTPUT ADAPTER · PIPECAT</text>
+  <rect x="1220" y="62" width="300" height="222" rx="14" class="box env"/>
+  <rect x="1235" y="80" width="270" height="46" rx="9" class="mod envM"/>
+  <text x="1370" y="95" text-anchor="middle" dominant-baseline="central" class="t monoS">Kokoro (runs locally)</text>
+  <text x="1370" y="111" text-anchor="middle" dominant-baseline="central" class="t monoS">text to audio</text>
+  <rect x="1235" y="134" width="270" height="46" rx="9" class="mod envM"/>
+  <text x="1370" y="149" text-anchor="middle" dominant-baseline="central" class="t monoS">WebRTC</text>
+  <text x="1370" y="165" text-anchor="middle" dominant-baseline="central" class="t monoS">audio to the browser</text>
+  <rect x="1235" y="188" width="270" height="46" rx="9" class="mod envM"/>
+  <text x="1370" y="203" text-anchor="middle" dominant-baseline="central" class="t monoS">Browser + speaker (hardware)</text>
+  <text x="1370" y="219" text-anchor="middle" dominant-baseline="central" class="t monoS">play the audio</text>
+  <text x="1370" y="252" text-anchor="middle" dominant-baseline="central" class="note">Pipecat stops the voice when</text>
+  <text x="1370" y="268" text-anchor="middle" dominant-baseline="central" class="note">the candidate starts speaking</text>
+
+  <!-- Perception adapter (Pipecat): sound at the microphone -> conversation context (bottom to top) -->
+  <text x="1220" y="346" class="hdr envH">PERCEPTION ADAPTER · PIPECAT</text>
+  <rect x="1220" y="356" width="300" height="290" rx="14" class="box env"/>
+  <rect x="1235" y="370" width="270" height="46" rx="9" class="mod envM"/>
+  <text x="1370" y="385" text-anchor="middle" dominant-baseline="central" class="t monoS">Conversation context (Pipecat)</text>
+  <text x="1370" y="401" text-anchor="middle" dominant-baseline="central" class="t monoS">turns, replies, notes, function call</text>
+  <rect x="1235" y="424" width="270" height="46" rx="9" class="mod envM"/>
+  <text x="1370" y="439" text-anchor="middle" dominant-baseline="central" class="t monoS">Silero VAD + Pipecat turn model</text>
+  <text x="1370" y="455" text-anchor="middle" dominant-baseline="central" class="t monoS">is the candidate's turn over?</text>
+  <rect x="1235" y="478" width="270" height="46" rx="9" class="mod envM"/>
+  <text x="1370" y="493" text-anchor="middle" dominant-baseline="central" class="t monoS">Whisper (runs locally)</text>
+  <text x="1370" y="509" text-anchor="middle" dominant-baseline="central" class="t monoS">audio to words</text>
+  <rect x="1235" y="532" width="270" height="46" rx="9" class="mod envM"/>
+  <text x="1370" y="547" text-anchor="middle" dominant-baseline="central" class="t monoS">WebRTC</text>
+  <text x="1370" y="563" text-anchor="middle" dominant-baseline="central" class="t monoS">audio to the Python process</text>
+  <rect x="1235" y="586" width="270" height="46" rx="9" class="mod envM"/>
+  <text x="1370" y="601" text-anchor="middle" dominant-baseline="central" class="t monoS">Microphone (hardware) + browser</text>
+  <text x="1370" y="617" text-anchor="middle" dominant-baseline="central" class="t monoS">capture audio, remove echo</text>
+
+  <!-- Environment -->
+  <text x="1630" y="20" class="hdr envH">ENVIRONMENT</text>
+  <rect x="1630" y="30" width="160" height="630" rx="14" class="box env"/>
+  <text x="1710" y="329" text-anchor="middle" dominant-baseline="central" class="t monoS">Candidate</text>
+  <text x="1710" y="345" text-anchor="middle" dominant-baseline="central" class="t monoS">(a person at</text>
+  <text x="1710" y="361" text-anchor="middle" dominant-baseline="central" class="t monoS">their computer)</text>
+
+  <!-- Reply: LLM -> stage -> output adapter -> candidate -->
+  <line x1="806" y1="103" x2="944" y2="103" class="line" marker-end="url(#ah)"/>
+  <text x="875" y="91" text-anchor="middle" dominant-baseline="central" class="elbl">reply, streamed</text>
+  <line x1="1106" y1="103" x2="1214" y2="103" class="line" marker-end="url(#ah)"/>
+  <text x="1160" y="91" text-anchor="middle" dominant-baseline="central" class="elbl">text</text>
+  <line x1="1526" y1="211" x2="1622" y2="211" class="line" marker-end="url(#ah)"/>
+  <text x="1574" y="199" text-anchor="middle" dominant-baseline="central" class="elbl">speech</text>
+
+  <!-- What was spoken goes into the conversation context -->
+  <line x1="1500" y1="290" x2="1500" y2="350" class="line" marker-end="url(#ah)"/>
+  <text x="1488" y="316" text-anchor="end" dominant-baseline="central" class="elbl">what was actually spoken</text>
+
+  <!-- Request: candidate -> perception adapter -> stage -> LLM -->
+  <line x1="1622" y1="609" x2="1526" y2="609" class="line" marker-end="url(#ah)"/>
+  <text x="1574" y="597" text-anchor="middle" dominant-baseline="central" class="elbl">speech</text>
+  <line x1="1214" y1="393" x2="1106" y2="393" class="line" marker-end="url(#ah)"/>
+  <text x="1160" y="381" text-anchor="middle" dominant-baseline="central" class="elbl">context</text>
+  <line x1="944" y1="393" x2="806" y2="393" class="line" marker-end="url(#ah)"/>
+  <text x="875" y="381" text-anchor="middle" dominant-baseline="central" class="elbl">request</text>
+</svg>

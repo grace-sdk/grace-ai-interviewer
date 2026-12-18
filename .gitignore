@@ -1,0 +1,23 @@
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.vscode/
+.DS_Store
+# the toxicity classifier's model: exported once, 440 MB (ai_interviewer/models/README.md)
+ai_interviewer/models/*/model.onnx
+ai_interviewer/models/*/*.onnx_data
+
+# the interviews' record and the interview reports
+ai_interviewer/db/
+ai_interviewer/standalone/db/
+*.db
+*.db-shm
+*.db-wal

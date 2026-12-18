@@ -1,0 +1,8 @@
+# The standalone AI interviewer.
+#   webrtc + runner : the browser page at http://localhost:7860/client
+#   whisper : speech-to-text (faster-whisper: on an NVIDIA GPU, else the CPU)
+#   mlx-whisper : speech-to-text on the Apple GPU (Apple Silicon only)
+#   kokoro : text-to-speech
+pipecat-ai[webrtc,runner,silero,whisper,kokoro,openai]>=1.15,<2
+pipecat-ai[mlx-whisper]>=1.15,<2; sys_platform == "darwin" and platform_machine == "arm64"
+python-dotenv>=1.0

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI interviewer: the call</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="./panel.css">
+    <script type="module" src="./panel.js"></script>
+  </head>
+  <body>
+    <main class="voice">
+      <section class="media">
+        <div class="card">
+          <div class="cardhead">
+            <p class="paneltitle">Bot audio</p>
+            <button id="speaker-mute" class="iconbtn" type="button" aria-pressed="false" title="Mute the interviewer's voice">mute</button>
+          </div>
+          <div id="bot-bars" class="bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cardhead"><p class="paneltitle">Bot video</p></div>
+          <div class="videobox">
+            <video id="bot-video" autoplay playsinline muted hidden></video>
+            <span id="bot-video-empty" class="empty">no video</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card conversation">
+        <div class="cardhead">
+          <p class="paneltitle">Conversation</p>
+          <select id="render-mode" class="modeselect" aria-label="How the interviewer's text is shown"
+                  title="Karaoke: what is not spoken yet is dimmed · Captions: only what was spoken · Instant: the whole text at once">
+            <option value="karaoke">Karaoke</option>
+            <option value="captions">Captions</option>
+            <option value="instant">Instant</option>
+          </select>
+        </div>
+        <div id="log" class="log karaoke" aria-live="polite">
+          <span id="log-empty" class="empty">Press Connect to start the interview.</span>
+        </div>
+        <!-- The typed answer (?input=text): the log scrolls above it. -->
+        <form id="composer" class="composer text-only" autocomplete="off">
+          <textarea id="compose" rows="2" aria-label="Your answer"
+                    placeholder="Type your answer. Enter sends it; Shift+Enter starts a new line." disabled></textarea>
+          <button id="send" class="btn primary" type="submit" disabled>Send</button>
+        </form>
+      </section>
+
+      <section class="info">
+        <button id="connect" class="btn primary" type="button">Connect</button>
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <p class="paneltitle">Status</p>
+        <dl class="rows">
+          <dt>Client</dt><dd id="client-state" class="state">disconnected</dd>
+          <dt>Agent</dt><dd id="agent-state" class="state">disconnected</dd>
+        </dl>
+
+        <p class="paneltitle">Devices</p>
+        <div class="device voice-only">
+          <label for="mic">Microphone</label>
+          <div class="devicerow">
+            <select id="mic"><option value="">default</option></select>
+            <button id="mic-mute" class="iconbtn" type="button" aria-pressed="false" title="Mute your microphone">mute</button>
+          </div>
+          <div class="meter" aria-hidden="true"><span id="mic-level"></span></div>
+        </div>
+        <div class="device">
+          <label for="speaker">Speaker</label>
+          <select id="speaker"><option value="">default</option></select>
+        </div>
+
+        <p class="paneltitle">Session</p>
+        <dl class="rows">
+          <dt>Input</dt><dd id="input-mode">voice</dd>
+          <dt>Transport</dt><dd>SmallWebRTC</dd>
+          <dt>Session ID</dt><dd id="session-id" class="mono">&ndash;</dd>
+          <dt>RTVI client</dt><dd id="rtvi-client" class="mono">&ndash;</dd>
+          <dt>RTVI server</dt><dd id="rtvi-server" class="mono">&ndash;</dd>
+        </dl>
+      </section>
+    </main>
+    <audio id="bot-audio" autoplay></audio>
+  </body>
+</html>
