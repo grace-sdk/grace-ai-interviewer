@@ -207,6 +207,38 @@ def test_closing_reply_ends_the_pipeline_after_the_goodbye() -> None:
     assert [type(frame) for frame in stage.pushed[-2:]] == [LLMFullResponseEndFrame, EndWorkerFrame]
 
 
+def test_teardown_after_the_goodbye_completes_the_action_even_if_delivered_is_late() -> None:
+    """The end frame the stage pushes lets the goodbye be spoken before the
+    pipeline ends. On a slow machine the pipeline's teardown reaches the stage
+    before the later stage's event handler calls `delivered`: the action is
+    complete all the same, and the late report has nothing left to do."""
+    stage, store = _stage(ScriptedLLM([END_CALL, "Thank you. Goodbye!"]))
+
+    async def run() -> None:
+        await stage._reply(_interview())
+        await stage.cleanup()
+        await stage.delivered()
+
+    asyncio.run(run())
+
+    assert _kinds(store)[-1] == "action_completed"
+    assert _kinds(store).count("action_completed") == 1
+
+
+def test_teardown_during_an_ordinary_reply_cancels_the_action() -> None:
+    """The candidate left while a reply was still being spoken: it was handed
+    over whole, but never delivered."""
+    stage, store = _stage(ScriptedLLM(["Hello. Who are you?"]))
+
+    async def run() -> None:
+        await stage._reply(_interview())
+        await stage.cleanup()
+
+    asyncio.run(run())
+
+    assert _kinds(store)[-1] == "action_cancelled"
+
+
 def test_interrupted_reply_is_reassessed_on_the_candidates_turn() -> None:
     held = "Great. Next question: why pandas? Take your time."
     llm = GatedLLM([held, "Sure, go ahead."], held=held)

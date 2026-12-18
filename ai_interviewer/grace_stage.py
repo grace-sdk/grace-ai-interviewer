@@ -22,6 +22,9 @@ How a pipeline's events map onto an action in progress:
   or because the reply no longer fits — and starts its successor.
 - The reply has been spoken to its end: `delivered()` — called by the pipeline
   once the voice has finished — completes the action.
+- The reply ended the interview: the stage ends the pipeline, which speaks
+  what is queued first. If the pipeline's teardown reaches this stage before
+  `delivered()` did, `cleanup()` completes the action itself.
 
 Every observation is recorded in GRACE's record before GRACE decides on it
 (`describe` gives its readable form), so the viewer shows each decision with
@@ -87,6 +90,8 @@ class GraceStage(FrameProcessor):
         # The candidate cut the open action off: what is left of it will
         # never be spoken.
         self._cut_off = False
+        # The open action ended the interview: this stage ended the pipeline.
+        self._ending = False
 
     async def process_frame(self, frame: Frame, direction: FrameDirection) -> None:
         await super().process_frame(frame, direction)
@@ -106,15 +111,25 @@ class GraceStage(FrameProcessor):
             await asyncio.to_thread(stream.complete)
 
     async def cleanup(self) -> None:
+        """The pipeline is being torn down. An action that ended the interview
+        and was handed over whole is complete: the end frame this stage pushed
+        let everything queued be spoken first, and the pipeline's report of
+        that (`delivered`, from a later stage's event handler) may still be on
+        its way. Any other open action is cancelled."""
         await super().cleanup()  # type: ignore[no-untyped-call]
-        if self._stream is not None:
-            self._stream.cancel()  # a no-op on an action that has ended
+        stream = self._stream
+        if stream is None:
+            return
+        if self._ending and stream.exhausted and not self._cut_off:
+            await asyncio.to_thread(stream.complete)  # a no-op if `delivered` got there first
+        else:
+            stream.cancel()  # a no-op on an action that has ended
 
     async def _reply(self, interview: Interview) -> None:
         stream = await asyncio.to_thread(self._next_action, interview)
         if stream is None:
             return
-        self._stream, self._cut_off = stream, False
+        self._stream, self._cut_off, self._ending = stream, False, False
         ends_interview = False
         await self.push_frame(LLMFullResponseStartFrame())
         try:
@@ -134,6 +149,7 @@ class GraceStage(FrameProcessor):
             await self.push_frame(LLMFullResponseEndFrame())
         if ends_interview:
             # Everything queued ahead of it is spoken before the pipeline ends.
+            self._ending = True
             await self.push_frame(EndWorkerFrame())
 
     def _next_action(self, interview: Interview) -> ActionStream[Any, Any, Any] | None:
